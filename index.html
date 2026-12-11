@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선문로스터리 & 베이커리 | 아산·천안 캠퍼스 앞 수제 베이커리 카페</title>
+  <!-- Pretendard 웹폰트 적용 (깔끔한 가독성과 감성적인 로컬 카페 무드) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    /* ==========================================================================
+       1. 디자인 토큰 (A안: 편안한 세이지 포레스트 그린 & 웜 샌드 베이지 팔레트)
+       ========================================================================== */
+    :root {
+      --color-primary: #4A6B53;        /* 메인 컬러: 차분한 세이지 포레스트 그린 */
+      --color-primary-hover: #3B5743;  /* 메인 컬러 호버 톤 */
+      --color-primary-tint: #EBF1EC;   /* 메인 컬러 연한 배경 틴트 */
+      --color-sub: #EFE7DC;            /* 서브 컬러: 포근한 웜 샌드 베이지 */
+      --color-hero-dark: #252E27;      /* 메인 히어로 전용 딥 포레스트 차콜 톤 */
+      --color-bg: #FCFBF8;             /* 배경 컬러: 햇살 든 크림 화이트 */
+      --color-surface: #FFFFFF;        /* 카드 및 폼 표면 컬러 */
+      --color-text-main: #242925;      /* 기본 제목/강조 텍스트 */
+      --color-text-body: #525953;      /* 본문 설명 텍스트 */
+      --color-text-muted: #767E77;     /* 보조 안내 텍스트 */
+      --color-border: #E5E0D8;         /* 기본 1px 웜 테두리 */
+      --container-max: 1200px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. 기본 리셋 및 공통 레이아웃 스타일
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      color: var(--color-text-main);
+      background-color: var(--color-bg);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 108px 0;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-header.center {
+      text-align: center;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-primary);
+      background-color: var(--color-primary-tint);
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--color-text-main);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--color-text-body);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* ==========================================================================
+       3. 공통 버튼 및 짧은 CTA 강조 인터랙션
+       ========================================================================== */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.22s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(74, 107, 83, 0.24);
+    }
+
+    .btn-cta-accent::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.32) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-20deg);
+      pointer-events: none;
+    }
+
+    .btn-cta-accent.cta-pulse {
+      animation: ctaAttentionPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes ctaAttentionPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 12px 28px rgba(74, 107, 83, 0.32);
+      }
+      45% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 8px rgba(143, 179, 152, 0.32), 0 18px 36px rgba(74, 107, 83, 0.44);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 12px 28px rgba(74, 107, 83, 0.32);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover {
+        background-color: var(--color-primary-hover);
+        transform: translateY(-2px) scale(1.015);
+        box-shadow: 0 14px 28px rgba(74, 107, 83, 0.36);
+      }
+
+      .btn-cta-accent:hover::after {
+        left: 150%;
+        transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hero-cta {
+      font-size: 18px;
+      font-weight: 700;
+      padding: 19px 38px;
+      border-radius: 14px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(74, 107, 83, 0.35);
+    }
+
+    .btn-outline-light {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      padding: 18px 28px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-outline-light:hover {
+        background-color: rgba(255, 255, 255, 0.18);
+        border-color: #FFFFFF;
+        transform: translateY(-2px);
+      }
+    }
+
+    /* ==========================================================================
+       4. 상단 고정 내비게이션 바 (Header)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(37, 46, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(235, 241, 236, 0.14);
+      transition: var(--transition);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: #E3EAE4;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      padding: 11px 20px;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. 메인 히어로 섹션 (자동 확장자 탐색 + 딥 에스프레소 그라데이션 + Fade In)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      padding: 156px 0 116px;
+      background-color: var(--color-hero-dark);
+      color: #FFFFFF;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: -12% 0 -12% 0;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      display: block;
+    }
+
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(37, 46, 39, 0.86) 0%, rgba(46, 56, 48, 0.62) 52%, rgba(37, 46, 39, 0.22) 100%);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 660px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(74, 107, 83, 0.38);
+      border: 1px solid rgba(196, 222, 202, 0.42);
+      color: #EEF6F0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #B8DEC1;
+    }
+
+    .hero-title {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .hero-title .highlight {
+      color: #C7E8CE;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      line-height: 1.65;
+      color: #EDF2EE;
+      margin-bottom: 40px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-direct-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #E7DDD4;
+    }
+
+    .hero-direct-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F7EFE8;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-direct-links a:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.42);
+      color: #FFFFFF;
+    }
+
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-fade-in {
+      opacity: 0;
+      animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-fade-delay-1 {
+      animation-delay: 0.08s;
+    }
+
+    .hero-fade-delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    .hero-fade-delay-3 {
+      animation-delay: 0.32s;
+    }
+
+    /* ==========================================================================
+       6. Scroll Reveal 애니메이션 기본 클래스 (JS 활성화 시에만 적용)
+       ========================================================================== */
+    .reveal-ready .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-ready .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       7. 시그니처 메뉴 소개 섹션 (item1~3 자동 확장자 폴백 + Hover 5px 상승 및 1.04배 확대)
+       ========================================================================== */
+    .menu-section {
+      background-color: var(--color-bg);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .menu-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+
+    .menu-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #EDE4DA;
+      position: relative;
+    }
+
+    .menu-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 마우스 호버 시 카드 5px 떠오름 + 이미지 1.04배 부드러운 확대 */
+    @media (hover: hover) and (pointer: fine) {
+      .menu-card:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 36px rgba(36, 41, 37, 0.08), 0 0 0 1px rgba(74, 107, 83, 0.18);
+      }
+
+      .menu-card:hover .menu-img-wrap img {
+        transform: scale(1.04);
+      }
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background-color: rgba(37, 46, 39, 0.84);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+    }
+
+    .menu-body {
+      padding: 30px 28px 32px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .menu-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .menu-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--color-text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .menu-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-primary);
+      flex-shrink: 0;
+    }
+
+    .menu-one-liner {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 18px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .menu-specs {
+      border-top: 1px solid var(--color-border);
+      padding-top: 18px;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-specs li {
+      font-size: 14px;
+      color: var(--color-text-body);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .spec-bullet {
+      color: var(--color-primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .menu-note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      background-color: var(--color-bg);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       8. 공간 및 매장 매력 포인트 섹션 (Why Us)
+       ========================================================================== */
+    .why-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .why-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      transition: var(--transition);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .why-card:hover {
+        border-color: var(--color-primary);
+        background-color: var(--color-surface);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px rgba(36, 41, 37, 0.06);
+      }
+    }
+
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .why-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-text-main);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .why-card-desc {
+      font-size: 15px;
+      color: var(--color-text-body);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* ==========================================================================
+       9. 자주 묻는 질문 섹션 (FAQ <details> / <summary> 네이티브 아코디언)
+       ========================================================================== */
+    .faq-section {
+      background-color: var(--color-bg);
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--color-primary);
+    }
+
+    summary.faq-question {
+      list-style: none;
+      width: 100%;
+      padding: 22px 24px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-main);
+      cursor: pointer;
+      word-break: keep-all;
+    }
+
+    summary.faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-prefix {
+      color: var(--color-primary);
+      margin-right: 6px;
+    }
+
+    .faq-toggle-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 500;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    details.faq-item[open] .faq-toggle-icon {
+      transform: rotate(45deg);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .faq-answer-inner {
+      padding: 16px 24px 22px;
+      font-size: 15px;
+      color: var(--color-text-body);
+      line-height: 1.65;
+      border-top: 1px solid #F3ECE4;
+      word-break: keep-all;
+    }
+
+    /* ==========================================================================
+       10. 하단 자리 예약 및 홀케이크 픽업 신청 섹션 (포근한 웜 샌드 베이지 배경)
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--color-sub);
+      color: var(--color-text-main);
+      border-top: 1px solid var(--color-border);
+      padding: 108px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .contact-info .section-tag {
+      background-color: var(--color-surface);
+      color: var(--color-primary);
+      border: 1px solid rgba(74, 107, 83, 0.2);
+    }
+
+    .contact-info .section-title {
+      color: var(--color-text-main);
+      word-break: keep-all;
+    }
+
+    .contact-info .section-desc {
+      color: var(--color-text-body);
+      margin-bottom: 32px;
+      word-break: keep-all;
+    }
+
+    .contact-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-step-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(74, 107, 83, 0.16);
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      color: var(--color-text-main);
+    }
+
+    .step-badge {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .contact-form-card {
+      background-color: var(--color-surface);
+      color: var(--color-text-main);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: 0 20px 44px rgba(36, 41, 37, 0.08);
+    }
+
+    .form-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-main);
+      margin-bottom: 8px;
+    }
+
+    .required-star {
+      color: var(--color-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--color-text-main);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: #FFFFFF;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-text-body);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checkbox-pill input {
+      accent-color: var(--color-primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .checkbox-pill:has(input:checked) {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 19px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .quick-contact-channels {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .quick-contact-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-channel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .quick-channel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-bg);
+      color: var(--color-text-main);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .quick-channel-btn:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary-tint);
+      color: var(--color-primary);
+    }
+
+    .quick-channel-btn.naver {
+      background-color: #03C75A;
+      border-color: #02B350;
+      color: #FFFFFF;
+    }
+
+    .quick-channel-btn.naver:hover {
+      background-color: #02B350;
+      border-color: #029E47;
+      color: #FFFFFF;
+    }
+
+    .quick-channel-btn.kakao {
+      background-color: #FEE500;
+      border-color: #F5DC00;
+      color: #191919;
+    }
+
+    .quick-channel-btn.kakao:hover {
+      background-color: #F5DC00;
+      border-color: #E5CD00;
+      color: #000000;
+    }
+
+    .demo-notice-box {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--color-text-muted);
+      background-color: var(--color-bg);
+      padding: 8px 12px;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .form-feedback.success {
+      display: block;
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+
+    .form-feedback.error {
+      display: block;
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    /* ==========================================================================
+       11. 푸터 및 모바일 하단 고정 CTA 바
+       ========================================================================== */
+    .footer {
+      background-color: #212823;
+      color: #B4BDB6;
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .footer-company {
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      line-height: 1.7;
+    }
+
+    .demo-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #C7E8CE;
+      background-color: rgba(74, 107, 83, 0.34);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #848E86;
+    }
+
+    .mobile-fixed-cta {
+      display: none;
+    }
+
+    /* ==========================================================================
+       12. 반응형 미디어 쿼리 & 접근성(prefers-reduced-motion) 지원
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .menu-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .faq-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-hero-dark);
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 1px solid rgba(232, 213, 196, 0.15);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero {
+        min-height: 600px;
+        padding: 124px 0 84px;
+      }
+
+      .hero-bg-layer {
+        inset: 0;
+        transform: none !important;
+      }
+
+      .hero-bg-overlay {
+        background: linear-gradient(180deg, rgba(37, 46, 39, 0.85) 0%, rgba(46, 56, 48, 0.68) 100%);
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .btn-hero-cta {
+        width: 100%;
+        font-size: 17px;
+        padding: 18px 28px;
+      }
+
+      .btn-outline-light {
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+
+      .menu-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .quick-channel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-card {
+        padding: 28px 20px;
+      }
+
+      /* 모바일 하단 고정 예약 버튼 바 & 본문 가림 방지 여백 */
+      body {
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .mobile-fixed-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 990;
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        background-color: rgba(37, 46, 39, 0.95);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(235, 241, 236, 0.16);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .mobile-fixed-cta .btn-fixed-call {
+        flex: 0 0 auto;
+        padding: 14px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .mobile-fixed-cta .btn-fixed-inquiry {
+        flex: 1;
+        padding: 14px 16px;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-fade-in,
+      .reveal-ready .reveal-item,
+      .menu-card,
+      .menu-img-wrap img,
+      .why-card,
+      .btn,
+      .btn-cta-accent.cta-pulse {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. 상단 고정 내비게이션
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-mark">S</span>
+        <span>선문로스터리 & 베이커리</span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#signature-menu">시그니처 메뉴</a>
+        <a href="#why-us">공간 & 베이커리 특징</a>
+        <a href="#faq">이용 안내 FAQ</a>
+        <a href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-cta-accent nav-cta">네이버 예약하기 (데모)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. 메인 히어로 섹션 (Fade In + 선택적 Parallax 배경 + 딥 에스프레소 톤)
+       ======================================================================== -->
+  <section class="hero" id="top" data-parallax="true">
+    <div class="hero-bg-layer" id="heroBgLayer" aria-hidden="true">
+      <img
+        src="hero.png"
+        alt=""
+        class="hero-bg-img"
+        onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='hero.jpg';}else if(!this.dataset.triedJpgPng){this.dataset.triedJpgPng='1';this.src='hero.jpg.png';}"
+      />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge hero-fade-in">
+          <span class="hero-badge-dot"></span>
+          <span>매일 아침 굽는 수제 빵 · 스페셜티 커피 · 수제 홀케이크</span>
+        </div>
+        <h1 class="hero-title hero-fade-in hero-fade-delay-1">
+          강의 사이 잠깐의 휴식부터 <span class="highlight">특별한 날의 케이크</span>까지,<br />
+          매일 아침 구워내는 캠퍼스 앞 아지트.
+        </h1>
+        <p class="hero-subtitle hero-fade-in hero-fade-delay-2">
+          아산·천안 선문로 일대 단골들이 사랑하는 <strong>선문로스터리 & 베이커리</strong>가 더 넓어진 좌석과 사전 예약 시스템으로 새롭게 인사드립니다.
+        </p>
+        <div class="hero-actions hero-fade-in hero-fade-delay-3">
+          <a href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-hero-cta btn-cta-accent" id="heroCtaBtn">네이버 예약하기 (자리 · 케이크 픽업)</a>
+          <a href="#signature-menu" class="btn btn-outline-light">대표 메뉴 3선 둘러보기</a>
+        </div>
+        <div class="hero-direct-links hero-fade-in hero-fade-delay-3">
+          <a href="tel:041-530-0000">매장 전화 041-530-0000 <span class="demo-tag">데모 번호</span></a>
+          <a href="https://pf.kakao.com/_sunmoon_bakery" target="_blank" rel="noopener noreferrer">카카오톡 케이크 문의 <span class="demo-tag">데모 링크</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. 대표 메뉴 3선 섹션 (item1~3 자동 확장자 폴백 + Hover 5px 상승 & 1.04배 확대)
+       ======================================================================== -->
+  <section class="section menu-section" id="signature-menu">
+    <div class="container">
+      <div class="section-header center reveal-item">
+        <span class="section-tag">SIGNATURE MENU</span>
+        <h2 class="section-title">매일 정성으로 준비하는 대표 음료·베이커리 3선</h2>
+        <p class="section-desc">
+          직접 로스팅한 원두로 내린 시그니처 커피부터 당일 새벽 반죽해 구워낸 페이스트리, 생크림 레이어 케이크까지 한자리에서 만나보세요.
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- 메뉴 1: 음료 (item1) -->
+        <article class="menu-card reveal-item">
+          <div class="menu-img-wrap">
+            <span class="menu-badge">SIGNATURE COFFEE</span>
+            <img
+              src="item1.png"
+              alt="시그니처 아인슈페너 크림 라떼"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='item1.jpg';}else if(!this.dataset.triedJpgPng){this.dataset.triedJpgPng='1';this.src='item1.jpg.png';}"
+            />
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <h3 class="menu-title">시그니처 빈티지 크림 커피</h3>
+              <span class="menu-price">5,800원</span>
+            </div>
+            <p class="menu-one-liner">
+              묵직한 다크 로스팅 에스프레소 위에 쫀쫀한 수제 바닐라 크림과 코코아 파우더를 얹은 대표 음료입니다.
+            </p>
+            <ul class="menu-specs">
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>매장에서 직접 블렌딩·로스팅한 고소한 견과류 & 다크초콜릿 노트 원두</span>
+              </li>
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>디카페인 원두 변경 가능 및 테이크아웃 전용 텀블러 할인 적용</span>
+              </li>
+            </ul>
+            <div class="menu-note">
+              * 학생증 제시 시 아메리카노·시그니처 음료 500원 상시 할인 (데모 안내)
+            </div>
+          </div>
+        </article>
+
+        <!-- 메뉴 2: 빵 (item2) -->
+        <article class="menu-card reveal-item">
+          <div class="menu-img-wrap">
+            <span class="menu-badge">FRESH BAKERY</span>
+            <img
+              src="item2.png"
+              alt="프랑스산 발효버터 크루아상과 뺑 오 쇼콜라"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='item2.jpg';}else if(!this.dataset.triedJpgPng){this.dataset.triedJpgPng='1';this.src='item2.jpg.png';}"
+            />
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <h3 class="menu-title">발효버터 크루아상 & 뺑 오 쇼콜라</h3>
+              <span class="menu-price">4,300원~</span>
+            </div>
+            <p class="menu-one-liner">
+              72시간 저온 숙성 반죽과 프랑스산 고메 버터로 겹겹이 바삭한 결을 살려낸 데일리 페이스트리입니다.
+            </p>
+            <ul class="menu-specs">
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>매일 오전 9시 · 오후 1시 하루 두 번 갓 구워낸 따뜻한 빵 출고</span>
+              </li>
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>다크 커버춰 초콜릿 스틱을 채운 뺑 오 쇼콜라와 플레인 크루아상 인기 구성</span>
+              </li>
+            </ul>
+            <div class="menu-note">
+              * 4개 이상 박스 포장 시 선물용 베이커리 패키지 무료 제공 (데모 안내)
+            </div>
+          </div>
+        </article>
+
+        <!-- 메뉴 3: 케이크 (item3) -->
+        <article class="menu-card reveal-item">
+          <div class="menu-img-wrap">
+            <span class="menu-badge">HOMEMADE CAKE</span>
+            <img
+              src="item3.png"
+              alt="수제 얼그레이 생크림 레이어 케이크"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='item3.jpg';}else if(!this.dataset.triedJpgPng){this.dataset.triedJpgPng='1';this.src='item3.jpg.png';}"
+            />
+          </div>
+          <div class="menu-body">
+            <div class="menu-title-row">
+              <h3 class="menu-title">수제 얼그레이 생크림 케이크</h3>
+              <span class="menu-price">6,500원 (조각)</span>
+            </div>
+            <p class="menu-one-liner">
+              촉촉하게 구운 시트 사이사이에 동물성 100% 생크림과 향긋한 얼그레이 크림을 듬뿍 샌드했습니다.
+            </p>
+            <ul class="menu-specs">
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>생일·기념일·졸업 축하를 위한 홀케이크(1호/2호) 최소 2일 전 사전 예약</span>
+              </li>
+              <li>
+                <span class="spec-bullet">✓</span>
+                <span>레터링 메시지 토퍼 및 기본 초 세트 무료 동봉</span>
+              </li>
+            </ul>
+            <div class="menu-note">
+              * 홀케이크 픽업 예약: 네이버 예약 또는 하단 픽업 신청 폼 이용 가능
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. 공간 & 베이커리 매력 포인트 섹션 (Why Us)
+       ======================================================================== -->
+  <section class="section why-section" id="why-us">
+    <div class="container">
+      <div class="section-header center reveal-item">
+        <span class="section-tag">RENEWAL HIGHLIGHTS</span>
+        <h2 class="section-title">리뉴얼로 더 편안하고 맛있어진 3가지 이유</h2>
+        <p class="section-desc">
+          시험 기간 카공족부터 팀플 모임, 주말 디저트 데이트까지 누구나 오래 머물고 싶은 공간으로 단장했습니다.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <!-- 특징 1 -->
+        <div class="why-card reveal-item">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <line x1="6" y1="1" x2="6" y2="4"></line>
+              <line x1="10" y1="1" x2="10" y2="4"></line>
+              <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">당일 생산 · 당일 판매 원칙 베이커리</h3>
+          <p class="why-card-desc">
+            냉동 생지를 해동해 굽지 않고 매일 새벽 매장에서 직접 반죽과 발효를 거칩니다. 갓 구운 빵이 나오는 시간에는 매장 가득 고소한 버터 향이 퍼집니다.
+          </p>
+        </div>
+
+        <!-- 특징 2 -->
+        <div class="why-card reveal-item">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <line x1="2" y1="20" x2="22" y2="20"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">전 좌석 콘센트 & 단체 팀플 테이블 완비</h3>
+          <p class="why-card-desc">
+            노트북 작업과 조별 과제가 편리하도록 창가 1인 바 테이블부터 6인 대형 원목 테이블까지 좌석 간격을 넓히고 콘센트와 고속 와이파이를 확충했습니다.
+          </p>
+        </div>
+
+        <!-- 특징 3 -->
+        <div class="why-card reveal-item">
+          <div class="why-icon" aria-hidden="true">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <h3 class="why-card-title">웨이팅 없는 네이버 자리 · 케이크 사전 예약</h3>
+          <p class="why-card-desc">
+            점심 피크타임 자리 걱정이나 인기 케이크 품절 아쉬움이 없도록 온라인 사전 예약을 지원합니다. 원하는 시간에 맞춰 갓 포장된 디저트를 바로 픽업하세요.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. 자주 묻는 질문 섹션 (FAQ <details> / <summary> 네이티브 아코디언)
+       ======================================================================== -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <div class="faq-layout">
+        <div class="reveal-item">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title">매장 이용 & 예약 안내</h2>
+          <p class="section-desc">
+            방문 전 영업시간, 주차, 홀케이크 주문 및 단체석 이용에 대해 자주 묻는 질문을 모았습니다.
+          </p>
+        </div>
+
+        <div class="faq-list reveal-item" id="faqList">
+          <!-- FAQ 1 -->
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span><span class="faq-q-prefix">Q1.</span>영업시간과 휴무일은 어떻게 되나요?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer-inner">
+              평일(월~금)은 오전 08:30부터 밤 22:00까지, 주말(토·일)은 오전 10:00부터 밤 22:00까지 연중무휴로 운영합니다. 시험 기간에는 밤 24:00까지 연장 운영을 진행합니다. (데모 기준)
+            </div>
+          </details>
+
+          <!-- FAQ 2 -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span><span class="faq-q-prefix">Q2.</span>홀케이크 예약은 며칠 전까지 신청해야 하나요?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer-inner">
+              신선한 시트와 생크림 준비를 위해 희망 픽업일 기준 최소 2일 전 예약을 권장합니다. 당일 잔여 홀케이크 수량은 매장 전화 또는 카카오톡 채널로 빠르게 확인하실 수 있습니다.
+            </div>
+          </details>
+
+          <!-- FAQ 3 -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span><span class="faq-q-prefix">Q3.</span>학생 할인이나 학과·동아리 단체 주문 혜택이 있나요?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer-inner">
+              재학생·교직원 인증 시 제조 음료 500원 할인을 제공하며, 학과 행사·세미나용 커피 및 베이커리 박스 15인분 이상 단체 주문 시 10% 할인 및 캠퍼스 내 무료 배달을 지원합니다.
+            </div>
+          </details>
+
+          <!-- FAQ 4 -->
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span><span class="faq-q-prefix">Q4.</span>매장 근처 주차가 가능한가요?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer-inner">
+              매장 건물 뒤편 전용 주차장 6대 공간이 마련되어 있으며, 만차 시 도보 1분 거리 공영주차장 이용 시 최대 2시간 주차권을 지원해 드립니다.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. 하단 자리 예약 및 홀케이크·단체 픽업 신청 섹션 (Contact / Bottom CTA)
+       ======================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- 좌측 안내 문구 -->
+        <div class="contact-info reveal-item">
+          <span class="section-tag">RESERVATION & PICKUP</span>
+          <h2 class="section-title">단체 테이블 예약부터 기념일 홀케이크 픽업까지 간편하게 신청하세요.</h2>
+          <p class="section-desc">
+            방문 인원과 희망 날짜, 원하시는 디저트 구성을 남겨주시면 매장에서 확인 후 안내 메시지를 보내드립니다.
+          </p>
+
+          <div class="contact-steps">
+            <div class="contact-step-item">
+              <span class="step-badge">STEP 01</span>
+              <span>방문 날짜 · 시간 및 예약 유형(단체석 / 케이크 픽업) 선택</span>
+            </div>
+            <div class="contact-step-item">
+              <span class="step-badge">STEP 02</span>
+              <span>매장 확인 후 예약 확정 안내 문자 발송</span>
+            </div>
+            <div class="contact-step-item">
+              <span class="step-badge">STEP 03</span>
+              <span>지정 시간에 웨이팅 없이 좌석 이용 및 갓 포장된 메뉴 픽업</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 예약 폼 카드 -->
+        <div class="contact-form-card reveal-item">
+          <h3 class="form-title">단체석 예약 · 홀케이크 픽업 신청</h3>
+          <p class="form-subtitle">아래 정보를 입력하시면 확인 후 빠르게 예약 안내를 도와드립니다.</p>
+
+          <form id="reservationForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="guestName">예약자 성함 <span class="required-star">*</span></label>
+                <input type="text" id="guestName" class="form-control" placeholder="예: 김선문" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guestPhone">연락처 <span class="required-star">*</span></label>
+                <input type="tel" id="guestPhone" class="form-control" placeholder="예: 010-0000-0000" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="visitDateTime">방문 / 픽업 희망 일시 및 인원 <span class="required-star">*</span></label>
+              <input type="text" id="visitDateTime" class="form-control" placeholder="예: 12월 18일(금) 오후 2시 / 4명" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">예약 항목 (중복 선택 가능)</label>
+              <div class="checkbox-group">
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="reserveType" value="단체 테이블 예약" checked />
+                  <span>단체 테이블 예약</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="reserveType" value="수제 홀케이크 픽업" />
+                  <span>수제 홀케이크 픽업</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" name="reserveType" value="학과·행사 베이커리 단체주문" />
+                  <span>베이커리 단체주문</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="requestNote">케이크 문구 및 요청 사항</label>
+              <textarea id="requestNote" class="form-control" placeholder="홀케이크 사이즈(1호/2호), 레터링 문구 또는 창가석 요청 등을 자유롭게 적어주세요."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-cta-accent submit-btn" id="submitCtaBtn">
+              예약 및 픽업 신청하기 (데모 시뮬레이션)
+            </button>
+
+            <div id="formFeedback" class="form-feedback" role="status"></div>
+
+            <!-- 외부 네이버 예약 · 전화 · 카카오 채널 바로가기 -->
+            <div class="quick-contact-channels">
+              <div class="quick-contact-label">
+                <span>빠른 외부 채널 예약</span>
+                <span class="demo-tag">데모 링크</span>
+              </div>
+              <div class="quick-channel-grid">
+                <a href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="quick-channel-btn naver">
+                  네이버 예약하기
+                </a>
+                <a href="tel:041-530-0000" class="quick-channel-btn">
+                  전화 041-530-0000
+                </a>
+                <a href="https://pf.kakao.com/_sunmoon_bakery" target="_blank" rel="noopener noreferrer" class="quick-channel-btn kakao">
+                  카카오톡 채널
+                </a>
+              </div>
+              <p class="demo-notice-box">
+                * 안내: 위 네이버 예약 링크, 전화번호(041-530-0000), 카카오 채널 및 예약 폼은 로컬 카페 리뉴얼 포트폴리오용 데모이며 실제 매장 예약으로 접수되지 않습니다.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. 푸터 (매장 위치 및 데모 표기)
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-company">선문로스터리 & 베이커리</div>
+          <div class="footer-meta">
+            <span>대표자: [빈칸 · 데모 표기]</span>
+            <span>사업자등록번호: [빈칸 · 데모 표기]</span>
+            <span>주소: 충청남도 아산시 탕정면 선문로 일대 (캠퍼스 정문 도보 3분) <span class="demo-tag">데모 표기</span></span>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>매장 전화: <a href="tel:041-530-0000" style="color: #F4ECE4; text-decoration: underline;">041-530-0000</a> <span class="demo-tag">데모 연락처</span></span>
+          <span>카카오 채널: <a href="https://pf.kakao.com/_sunmoon_bakery" target="_blank" rel="noopener noreferrer" style="color: #F4ECE4; text-decoration: underline;">@sunmoon_bakery</a> <span class="demo-tag">데모 링크</span></span>
+          <span>인스타그램: [빈칸 · 데모 표기]</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 선문로스터리 & 베이커리. All rights reserved.</span>
+        <span>본 페이지는 학교 근처 로컬 베이커리 카페 리뉴얼 프로젝트용 데모 사이트입니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 예약 버튼 바 -->
+  <div class="mobile-fixed-cta" role="region" aria-label="모바일 빠른 예약">
+    <a href="tel:041-530-0000" class="btn btn-fixed-call">전화 (데모)</a>
+    <a href="https://map.naver.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-fixed-inquiry">네이버 예약하기 (데모)</a>
+  </div>
+
+  <!-- ========================================================================
+       8. 인터랙션 스크립트 (모바일 메뉴, 폼 제출, Scroll Reveal, Parallax, CTA 강조)
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1) 모바일 내비게이션 토글
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+          });
+        });
+      }
+
+      // 2) 예약 신청 폼 처리 (인라인 피드백 메시지 출력)
+      const reservationForm = document.getElementById('reservationForm');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (reservationForm && formFeedback) {
+        reservationForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const guestName = document.getElementById('guestName').value.trim();
+          const guestPhone = document.getElementById('guestPhone').value.trim();
+          const visitDateTime = document.getElementById('visitDateTime').value.trim();
+
+          if (!guestName || !guestPhone || !visitDateTime) {
+            formFeedback.className = 'form-feedback error';
+            formFeedback.textContent = '필수 항목(예약자 성함, 연락처, 희망 일시 및 인원)을 모두 입력해 주세요.';
+            return;
+          }
+
+          const selectedTypes = Array.from(
+            reservationForm.querySelectorAll('input[name="reserveType"]:checked')
+          ).map((cb) => cb.value);
+
+          const typeText =
+            selectedTypes.length > 0 ? selectedTypes.join(', ') : '일반 방문 예약';
+
+          formFeedback.className = 'form-feedback success';
+          formFeedback.innerHTML =
+            `<strong>[${guestName}님] 예약 신청이 접수되었습니다. (데모 화면)</strong><br />` +
+            `희망 일시·인원: ${visitDateTime} (${guestPhone}) / 항목: ${typeText}<br />` +
+            `실제 운영 환경에서는 매장 확인 후 예약 확정 안내 문자가 발송됩니다.`;
+
+          reservationForm.reset();
+        });
+      }
+
+      // 3) IntersectionObserver 기반 Scroll Reveal (JS 미작동 시에도 콘텐츠 정상 노출)
+      const revealItems = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window && revealItems.length > 0 && !prefersReducedMotion) {
+        document.documentElement.classList.add('reveal-ready');
+
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.14,
+            rootMargin: '0px 0px -36px 0px'
+          }
+        );
+
+        revealItems.forEach((item, index) => {
+          item.style.transitionDelay = `${(index % 3) * 0.09}s`;
+          revealObserver.observe(item);
+        });
+      }
+
+      // 4) 짧은 CTA 1회 주목 강조 효과 (히어로 로드 완료 직후 및 하단 폼 노출 시)
+      const triggerShortCtaPulse = (btnEl) => {
+        if (!btnEl || prefersReducedMotion) return;
+        btnEl.classList.remove('cta-pulse');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('cta-pulse');
+      };
+
+      const heroCtaBtn = document.getElementById('heroCtaBtn');
+      const submitCtaBtn = document.getElementById('submitCtaBtn');
+
+      if (heroCtaBtn && !prefersReducedMotion) {
+        setTimeout(() => triggerShortCtaPulse(heroCtaBtn), 950);
+      }
+
+      if ('IntersectionObserver' in window && submitCtaBtn && !prefersReducedMotion) {
+        const ctaObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setTimeout(() => triggerShortCtaPulse(submitCtaBtn), 300);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.6 }
+        );
+        ctaObserver.observe(submitCtaBtn);
+      }
+
+      // 5) 선택적 히어로 배경 Parallax (데스크톱 전용, 모바일 768px 이하 및 reduced-motion 시 자동 비활성화)
+      const heroSection = document.getElementById('top');
+      const heroBgLayer = document.getElementById('heroBgLayer');
+      const isParallaxEnabled = heroSection && heroSection.dataset.parallax === 'true';
+
+      if (isParallaxEnabled && heroBgLayer && !prefersReducedMotion) {
+        let ticking = false;
+
+        const updateParallax = () => {
+          if (window.innerWidth <= 768) {
+            heroBgLayer.style.transform = 'none';
+            ticking = false;
+            return;
+          }
+
+          const scrollY = window.scrollY;
+          const heroHeight = heroSection.offsetHeight;
+
+          if (scrollY <= heroHeight) {
+            const offset = Math.round(scrollY * 0.18);
+            heroBgLayer.style.transform = `translate3d(0, ${offset}px, 0)`;
+          }
+          ticking = false;
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              window.requestAnimationFrame(updateParallax);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('resize', updateParallax, { passive: true });
+      }
+    });
+  </script>
+</body>
+</html>
